@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>College Event Portal</h1>
+        <p>Student and Admin Experience Suite</p>
+      </div>
+    </div>
+    <nav id="topActions" class="top-actions"></nav>
+  </header>
+
+  <main class="app-shell">
+    <section id="viewLanding" class="view active">
+      <div class="hero-card glass">
+        <div class="hero-content">
+          <p class="kicker">Campus Events Platform</p>
+          <h2>Plan. Participate. Celebrate.</h2>
+          <p class="subtitle">A polished portal for registrations, event discovery, participation tracking, gallery sharing, and admin operations.</p>
+          <div class="chip-row">
+            <span class="chip">Live Registration</span>
+            <span class="chip">Real-time Dashboard</span>
+            <span class="chip">Student Experience</span>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" data-go="viewStudentAuth">Student Access</button>
+            <button class="btn btn-soft" data-go="viewAdminAuth">Admin Access</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <article class="stat-card">
+            <h3 id="statStudents">0</h3>
+            <p>Students</p>
+          </article>
+          <article class="stat-card">
+            <h3 id="statParticipants">0</h3>
+            <p>Participants</p>
+          </article>
+          <article class="stat-card">
+            <h3 id="statEvents">0</h3>
+            <p>Upcoming Events</p>
+          </article>
+          <article class="hero-showcase">
+            <div class="showcase-orb orb-a"></div>
+            <div class="showcase-orb orb-b"></div>
+            <div class="showcase-strip"></div>
+            <p>Campus events, elevated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewStudentAuth" class="view">
+      <div class="auth-layout">
+        <article class="panel glass">
+          <h2>Create Student Account</h2>
+          <form id="studentRegisterForm" class="form-grid">
+            <label>Name<input required name="name" placeholder="Aarav Sharma" /></label>
+            <label>Email<input required type="email" name="email" placeholder="aarav@college.edu" /></label>
+            <label>Roll Number<input required name="roll" placeholder="CSE24031" /></label>
+            <label>Phone<input required name="phone" placeholder="9876543210" maxlength="10" /></label>
+            <label>Password<input required type="password" name="password" minlength="6" placeholder="Minimum 6 characters" /></label>
+            <button class="btn btn-primary" type="submit">Register Student</button>
+          </form>
+        </article>
+
+        <article class="panel glass">
+          <h2>Student Login</h2>
+          <form id="studentLoginForm" class="form-grid">
+            <label>Roll Number<input required name="roll" placeholder="CSE24031" /></label>
+            <label>Password<input required type="password" name="password" /></label>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+          <p class="tiny-note">Secure sign-in for registered students.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="viewAdminAuth" class="view">
+      <div class="auth-layout auth-layout-single">
+        <article class="panel glass">
+          <h2>Admin Login</h2>
+          <form id="adminLoginForm" class="form-grid">
+            <label>Email<input required type="email" name="email" placeholder="admin@college.edu" /></label>
+            <label>Password<input required type="password" name="password" /></label>
+            <button class="btn btn-primary" type="submit">Login to Dashboard</button>
+          </form>
+          <p class="tiny-note">Default admin: <code>admin@college.edu / admin123</code></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="viewStudentDashboard" class="view">
+      <div class="dashboard-grid">
+        <article class="panel glass span-2">
+          <div class="panel-head">
+            <h2>Upcoming Events</h2>
+            <p id="studentWelcome"></p>
+          </div>
+          <div id="studentEventCards" class="cards-grid"></div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head"><h2>Event Registration</h2></div>
+          <form id="eventRegistrationForm" class="form-grid compact">
+            <label>Event
+              <select name="eventId" id="eventSelect"></select>
+            </label>
+            <label>Category
+              <select name="category">
+                <option>Participant</option>
+                <option>Volunteer</option>
+                <option>Audience</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">Register & Generate Ticket</button>
+          </form>
+          <div id="ticketBox" class="ticket-box"></div>
+        </article>
+
+        <article class="panel glass span-2">
+          <div class="panel-head"><h2>Recent Event Gallery</h2></div>
+          <div id="photoGallery" class="gallery-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="viewAdminDashboard" class="view">
+      <div class="dashboard-grid">
+        <article class="panel glass span-2">
+          <div class="panel-head split">
+            <h2>Participants</h2>
+            <div class="inline-actions">
+              <input id="participantSearch" placeholder="Search by roll number" />
+              <button id="sortParticipantsBtn" class="btn btn-soft">Sort A-Z</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Roll</th>
+                  <th>Event</th>
+                  <th>Category</th>
+                  <th>Queue Slot</th>
+                </tr>
+              </thead>
+              <tbody id="participantsTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head"><h2>Upload Event Photos</h2></div>
+          <form id="photoUploadForm" class="form-grid compact">
+            <label>Photo URL<input required type="url" name="url" placeholder="https://..." /></label>
+            <label>Caption<input required name="caption" placeholder="Cultural Night 2026" /></label>
+            <button class="btn btn-primary" type="submit">Add Photo</button>
+            <button id="undoPhotoBtn" class="btn btn-soft" type="button">Undo Last Upload</button>
+          </form>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head"><h2>Add Future Event</h2></div>
+          <form id="addEventForm" class="form-grid compact">
+            <label>Event Name<input required name="title" placeholder="HackSprint 2026" /></label>
+            <label>Date<input required type="date" name="date" /></label>
+            <label>Venue<input required name="venue" placeholder="Main Auditorium" /></label>
+            <button class="btn btn-primary" type="submit">Create Event</button>
+          </form>
+          <div class="danger-zone">
+            <p class="tiny-note">Administrative action for clearing stored portal data.</p>
+            <button id="resetDataBtn" class="btn btn-danger" type="button">Reset Portal Data</button>
+          </div>
+        </article>
+
+        <article class="panel glass span-2">
+          <div class="panel-head split">
+            <h2>Email Notifications</h2>
+            <p class="tiny-note">Opens default mail client with student recipients.</p>
+          </div>
+          <form id="notifyForm" class="form-grid compact">
+            <label>Subject<input required name="subject" placeholder="Event Reminder" /></label>
+            <label>Message<textarea required name="message" rows="4" placeholder="Dear students, tomorrow's event starts at 10:00 AM."></textarea></label>
+            <button class="btn btn-primary" type="submit">Send via Email Client</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="searchAlgorithms.js"></script>
+  <script src="sortingAlgorithms.js"></script>
+  <script src="dataStructures.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
